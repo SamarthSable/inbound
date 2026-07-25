@@ -96,26 +96,30 @@ export function Hero() {
               View Portfolio
             </Link>
           </motion.div>
+{/* Stats */}
+<motion.div
+  initial={{ opacity: 0, y: 20 }}
+  animate={{ opacity: 1, y: 0 }}
+  transition={{ duration: 0.8, delay: 0.55 }}
+  className="mt-12 grid grid-cols-2 gap-6 border-t border-white/10 pt-8 sm:grid-cols-4"
+>
+  {[
+    { n: "100%", l: "Custom Solutions" },
+    { n: "SEO", l: "Performance Focused" },
+    { n: "24/7", l: "Dedicated Support" },
+    { n: "⚡", l: "Fast Delivery" },
+  ].map((item) => (
+    <div key={item.l} className="text-center">
+      <div className="text-3xl font-bold text-gradient-brand">
+        {item.n}
+      </div>
 
-          {/* Stats */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.55 }}
-            className="mt-12 grid grid-cols-2 sm:grid-cols-4 gap-6 pt-8 border-t border-white/10"
-          >
-            {[
-              { n: "250+", l: "Projects Delivered" },
-              { n: "98%", l: "Client Satisfaction" },
-              { n: "5+", l: "Years Experience" },
-              { n: "24/7", l: "Support" },
-            ].map((s) => (
-              <div key={s.l}>
-                <div className="text-3xl font-bold text-gradient-brand">{s.n}</div>
-                <div className="mt-1 text-xs text-muted-foreground">{s.l}</div>
-              </div>
-            ))}
-          </motion.div>
+      <div className="mt-2 text-sm text-muted-foreground">
+        {item.l}
+      </div>
+    </div>
+  ))}
+</motion.div>
         </div>
 
         {/* Right visual */}

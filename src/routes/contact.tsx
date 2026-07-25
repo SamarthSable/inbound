@@ -44,10 +44,10 @@ function ContactPage() {
       <Section className="grid lg:grid-cols-3 gap-8">
         <div className="lg:col-span-1 space-y-4">
           {[
-            { icon: Phone, label: "Phone", value: "+91 7875XXXXX" },
-            { icon: Mail, label: "Email", value: "inboundtech.in" },
+            { icon: Phone, label: "Phone", value: "+91 82378 44959" },
+            { icon: Mail, label: "Email", value: "contact@inboundtech.in" },
             { icon: MapPin, label: "Location", value: "Pune, Maharashtra, India" },
-            { icon: Clock, label: "Business Hours", value: "Mon–Sat, 9am – 7pm IST" },
+            { icon: Clock, label: "Support", value: "24/7 Available" },
           ].map((c, i) => (
             <motion.div
               key={c.label}
@@ -108,7 +108,7 @@ function ContactPage() {
                   required
                 />
                 <Field label="Service Needed" name="service" placeholder="e.g. SEO, Ads, Web" />
-                <Field label="Budget" name="budget" placeholder="$1k–5k / mo" />
+                {/* <Field label="Budget" name="budget" placeholder="$1k–5k / mo" /> */}
               </div>
               <div className="mt-4">
                 <label className="text-xs uppercase tracking-wider text-muted-foreground">

@@ -245,24 +245,24 @@ export function Home() {
       {/* Trusted by */}
       <section className="relative py-14 border-y border-white/10 bg-white/[0.02]">
         <div className="mx-auto max-w-7xl px-5">
-          <p className="text-center text-xs uppercase tracking-widest text-muted-foreground mb-6">
-            Trusted by 250+ ambitious brands worldwide
+          <p className="mb-6 text-center text-xs uppercase tracking-widest text-muted-foreground">
+            Helping businesses build, grow & scale digitally
           </p>
-          <div className="flex flex-wrap items-center justify-center gap-x-10 gap-y-4 opacity-60">
+          <div className="flex flex-wrap items-center justify-center gap-x-10 gap-y-4 opacity-70">
             {[
-              "LUMEN",
-              "NORTHGATE",
-              "KAIRO",
-              "ZERITH",
-              "MAISON VERT",
-              "TRAILHEAD",
-              "PIXEL FORGE",
-            ].map((n) => (
+              "WEBSITES",
+              "ECOMMERCE",
+              "SEO",
+              "GOOGLE ADS",
+              "META ADS",
+              "BRANDING",
+              "AUTOMATION",
+            ].map((item) => (
               <span
-                key={n}
+                key={item}
                 className="font-display text-xl font-bold tracking-widest text-muted-foreground"
               >
-                {n}
+                {item}
               </span>
             ))}
           </div>
