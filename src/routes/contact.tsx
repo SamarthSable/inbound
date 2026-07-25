@@ -27,7 +27,82 @@ export const Route = createFileRoute("/contact")({
 });
 
 function ContactPage() {
-  const [sent, setSent] = useState(false);
+  const GOOGLE_SCRIPT_URL =
+     import.meta.env.VITE_GOOGLE_SCRIPT_URL;
+
+const [sent, setSent] = useState(false);
+const [loading, setLoading] = useState(false);
+const [error, setError] = useState("");
+
+const [form, setForm] = useState({
+  name: "",
+  business: "",
+  phone: "",
+  email: "",
+  service: "",
+  message: "",
+});
+
+const handleInputChange = (
+  e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+) => {
+  const { name, value } = e.target;
+
+  setForm((prev) => ({
+    ...prev,
+    [name]: value,
+  }));
+};
+
+const resetForm = () => {
+  setForm({
+    name: "",
+    business: "",
+    phone: "",
+    email: "",
+    service: "",
+    message: "",
+  });
+};
+
+const handleSubmit = async (
+  e: React.FormEvent<HTMLFormElement>
+) => {
+  e.preventDefault();
+
+  setLoading(true);
+  setError("");
+
+  try {
+    const formData = new FormData();
+
+    formData.append("name", form.name);
+    formData.append("business", form.business);
+    formData.append("phone", form.phone);
+    formData.append("email", form.email);
+    formData.append("service", form.service);
+    formData.append("message", form.message);
+
+    const response = await fetch(GOOGLE_SCRIPT_URL, {
+      method: "POST",
+      body: formData,
+    });
+
+    const result = await response.json();
+
+    if (result.success) {
+      resetForm();
+      setSent(true);
+    } else {
+      throw new Error(result.message);
+    }
+  } catch (err) {
+    console.error(err);
+    setError("Something went wrong. Please try again.");
+  } finally {
+    setLoading(false);
+  }
+};
 
   return (
     <PageShell>
@@ -70,67 +145,149 @@ function ContactPage() {
           ))}
         </div>
 
-        <motion.form
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          onSubmit={(e) => {
-            e.preventDefault();
-            setSent(true);
-          }}
-          className="lg:col-span-2 rounded-3xl glass p-8"
-        >
-          {sent ? (
-            <div className="flex flex-col items-center justify-center py-16 text-center">
-              <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} className="mb-4">
-                <CheckCircle2 className="h-16 w-16 text-brand-orange" />
-              </motion.div>
-              <h3 className="text-2xl font-bold text-gradient">Thanks — we'll be in touch</h3>
-              <p className="mt-2 text-muted-foreground">Our team will reach out within 24 hours.</p>
-              <Link
-                to="/"
-                className="mt-6 rounded-full bg-gradient-brand px-6 py-3 text-sm font-medium text-white shadow-glow"
-              >
-                Back to home
-              </Link>
+      <motion.form
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        onSubmit={handleSubmit}
+        className="lg:col-span-2 rounded-3xl glass p-8"
+      >
+        {sent ? (
+          <div className="flex flex-col items-center justify-center py-16 text-center">
+            <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} className="mb-4">
+              <CheckCircle2 className="h-16 w-16 text-brand-orange" />
+            </motion.div>
+
+            <h3 className="text-2xl font-bold text-gradient">
+              Thanks — we'll be in touch
+            </h3>
+
+            <p className="mt-2 text-muted-foreground">
+              Our team will contact you within 24 hours.
+            </p>
+
+            <Link
+              to="/"
+              className="mt-6 rounded-full bg-gradient-brand px-6 py-3 text-sm font-medium text-white shadow-glow"
+            >
+              Back to Home
+            </Link>
+          </div>
+        ) : (
+          <>
+            <div className="grid sm:grid-cols-2 gap-4">
+
+              <Field
+                label="Your Name"
+                name="name"
+                value={form.name}
+                onChange={handleInputChange}
+                placeholder="John Doe"
+                required
+              />
+
+              <Field
+                label="Business Name"
+                name="business"
+                value={form.business}
+                onChange={handleInputChange}
+                placeholder="Inbound Tech"
+              />
+
+              <Field
+                label="Phone"
+                name="phone"
+                type="tel"
+                value={form.phone}
+                onChange={handleInputChange}
+                placeholder="Your Mobile Numner"
+                required
+              />
+
+              <Field
+                label="Email"
+                name="email"
+                type="email"
+                value={form.email}
+                onChange={handleInputChange}
+                placeholder="you@company.com"
+                required
+              />
+
+              <Field
+                label="Service Needed"
+                name="service"
+                value={form.service}
+                onChange={handleInputChange}
+                placeholder="Website, SEO, Marketing..."
+                required
+              />
+
             </div>
-          ) : (
-            <>
-              <div className="grid sm:grid-cols-2 gap-4">
-                <Field label="Your Name" name="name" placeholder="Jane Doe" />
-                <Field label="Business Name" name="business" placeholder="Acme Co." />
-                <Field label="Phone" name="phone" type="tel" placeholder="+91…" />
-                <Field
-                  label="Email"
-                  name="email"
-                  type="email"
-                  placeholder="you@company.com"
-                  required
-                />
-                <Field label="Service Needed" name="service" placeholder="e.g. SEO, Ads, Web" />
-                {/* <Field label="Budget" name="budget" placeholder="$1k–5k / mo" /> */}
+
+            <div className="mt-5">
+
+              <label className="text-xs uppercase tracking-wider text-muted-foreground">
+                Message
+              </label>
+
+              <textarea
+                name="message"
+                rows={6}
+                value={form.message}
+                onChange={handleInputChange}
+                required
+                placeholder="Tell us about your project..."
+                className="mt-2 w-full rounded-2xl glass px-4 py-3 text-sm outline-none resize-none focus:ring-2 focus:ring-brand-purple"
+              />
+
+            </div>
+
+            {error && (
+              <div className="mt-5 rounded-xl border border-red-500/20 bg-red-500/10 px-4 py-3 text-sm text-red-400">
+                {error}
               </div>
-              <div className="mt-4">
-                <label className="text-xs uppercase tracking-wider text-muted-foreground">
-                  Message
-                </label>
-                <textarea
-                  name="message"
-                  rows={5}
-                  required
-                  placeholder="Tell us about your project…"
-                  className="mt-2 w-full rounded-2xl glass px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-brand-purple resize-none"
-                />
-              </div>
-              <button
-                type="submit"
-                className="mt-6 inline-flex items-center gap-2 rounded-full bg-gradient-brand px-8 py-3.5 font-medium text-white shadow-glow hover:shadow-glow-orange transition-all hover:scale-[1.02]"
-              >
-                <Send className="h-4 w-4" /> Send Message
-              </button>
-            </>
-          )}
-        </motion.form>
+            )}
+
+            <button
+              type="submit"
+              disabled={loading}
+              className="mt-6 inline-flex items-center gap-2 rounded-full bg-gradient-brand px-8 py-3.5 font-medium text-white shadow-glow transition-all hover:scale-[1.02] disabled:opacity-60 disabled:cursor-not-allowed"
+            >
+              {loading ? (
+                <>
+                  <svg
+                    className="h-4 w-4 animate-spin"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                  >
+                    <circle
+                      cx="12"
+                      cy="12"
+                      r="10"
+                      stroke="currentColor"
+                      strokeWidth="4"
+                      opacity=".2"
+                    />
+
+                    <path
+                      fill="currentColor"
+                      d="M22 12a10 10 0 00-10-10v4a6 6 0 016 6h4z"
+                    />
+                  </svg>
+
+                  Sending...
+                </>
+              ) : (
+                <>
+                  <Send className="h-4 w-4" />
+                  Send Message
+                </>
+              )}
+            </button>
+          </>
+        )}
+      </motion.form>
       </Section>
     </PageShell>
   );
@@ -139,24 +296,34 @@ function ContactPage() {
 function Field({
   label,
   name,
+  value,
+  onChange,
   type = "text",
   placeholder,
   required = false,
 }: {
   label: string;
   name: string;
+  value: string;
+  onChange: React.ChangeEventHandler<HTMLInputElement>;
   type?: string;
   placeholder?: string;
   required?: boolean;
 }) {
   return (
     <div>
-      <label htmlFor={name} className="text-xs uppercase tracking-wider text-muted-foreground">
+      <label
+        htmlFor={name}
+        className="text-xs uppercase tracking-wider text-muted-foreground"
+      >
         {label}
       </label>
+
       <input
         id={name}
         name={name}
+        value={value}
+        onChange={onChange}
         type={type}
         required={required}
         placeholder={placeholder}
