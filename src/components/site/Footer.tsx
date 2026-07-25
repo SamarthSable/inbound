@@ -13,11 +13,13 @@ export function Footer() {
                 <Sparkles className="h-5 w-5 text-white" />
               </span>
               <span className="font-display font-bold text-2xl">
-                Brandly<span className="text-gradient-brand">.</span>
+                Inbound<span className="text-gradient-brand">Tech</span>
               </span>
             </Link>
             <p className="mt-5 max-w-sm text-muted-foreground">
-              A creative growth agency helping ambitious businesses generate leads, build brands, and scale revenue through modern digital solutions.
+              Inbound Tech helps startups, small businesses, and growing brands
+              generate more leads, build a stronger online presence, and scale
+              through data-driven digital marketing and technology solutions.
             </p>
             <div className="mt-6 flex gap-3">
               {[Facebook, Instagram, Linkedin, Youtube, Twitter].map((Icon, i) => (
@@ -33,32 +35,43 @@ export function Footer() {
             </div>
           </div>
 
-          <FooterCol title="Company" links={[
-            { to: "/about", label: "About" },
-            { to: "/portfolio", label: "Portfolio" },
-            { to: "/blog", label: "Blog" },
-            { to: "/contact", label: "Contact" },
-          ]} />
+          <FooterCol
+            title="Company"
+            links={[
+              { to: "/about", label: "About" },
+              { to: "/portfolio", label: "Portfolio" },
+              // { to: "/blog", label: "Blog" },
+              { to: "/contact", label: "Contact" },
+            ]}
+          />
 
-          <FooterCol title="Services" links={[
-            { to: "/services", label: "SEO" },
-            { to: "/services", label: "Google Ads" },
-            { to: "/services", label: "Meta Ads" },
-            { to: "/services", label: "Web Design" },
-            { to: "/services", label: "Branding" },
-          ]} />
+          <FooterCol
+            title="Services"
+            links={[
+              { to: "/services", label: "SEO" },
+              { to: "/services", label: "Google Ads" },
+              { to: "/services", label: "Meta Ads" },
+              { to: "/services", label: "Web Design" },
+              { to: "/services", label: "Branding" },
+            ]}
+          />
 
-          <FooterCol title="Resources" links={[
-            { to: "/pricing", label: "Pricing" },
-            { to: "/industries", label: "Industries" },
-            { to: "/privacy", label: "Privacy Policy" },
-            { to: "/terms", label: "Terms" },
-          ]} />
+          <FooterCol
+            title="Resources"
+            links={[
+              // { to: "/pricing", label: "Pricing" },
+              { to: "/industries", label: "Industries" },
+              { to: "/privacy", label: "Privacy Policy" },
+              { to: "/terms", label: "Terms" },
+            ]}
+          />
         </div>
 
         <div className="mt-16 pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between gap-4 text-sm text-muted-foreground">
-          <p>© {new Date().getFullYear()} Brandly. All rights reserved.</p>
-          <p>Made with <span className="text-gradient-brand">♥</span> by the Brandly team</p>
+          <p>© {new Date().getFullYear()} Inbound Tech. All rights reserved.</p>
+          <p>
+            Empowering businesses through innovation <span className="text-gradient-brand">♥</span> & digital excellence.
+          </p>
         </div>
       </div>
     </footer>
@@ -72,7 +85,10 @@ function FooterCol({ title, links }: { title: string; links: { to: string; label
       <ul className="space-y-3">
         {links.map((l, i) => (
           <li key={i}>
-            <Link to={l.to} className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+            <Link
+              to={l.to}
+              className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+            >
               {l.label}
             </Link>
           </li>

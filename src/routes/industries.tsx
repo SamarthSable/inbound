@@ -3,17 +3,34 @@ import { motion } from "framer-motion";
 import { PageShell, PageHero, Section } from "@/components/site/PageShell";
 import { CTA } from "@/components/site/Shared";
 import {
-  UtensilsCrossed, Hotel, Stethoscope, Building2, GraduationCap, Gem,
-  Shirt, Car, Factory, Dumbbell, Store, Heart,
+  UtensilsCrossed,
+  Hotel,
+  Stethoscope,
+  Building2,
+  GraduationCap,
+  Gem,
+  Shirt,
+  Car,
+  Factory,
+  Dumbbell,
+  Store,
+  Heart,
 } from "lucide-react";
 
 export const Route = createFileRoute("/industries")({
   head: () => ({
     meta: [
       { title: "Industries We Serve | Brandly" },
-      { name: "description", content: "Restaurants, hospitality, healthcare, real estate, ecommerce, education, and more — Brandly serves 12+ industries." },
+      {
+        name: "description",
+        content:
+          "Restaurants, hospitality, healthcare, real estate, ecommerce, education, and more — Brandly serves 12+ industries.",
+      },
       { property: "og:title", content: "Industries — Brandly" },
-      { property: "og:description", content: "12+ industries served with tailored digital strategies." },
+      {
+        property: "og:description",
+        content: "12+ industries served with tailored digital strategies.",
+      },
       { property: "og:url", content: "/industries" },
     ],
     links: [{ rel: "canonical", href: "/industries" }],
@@ -41,7 +58,11 @@ function IndustriesPage() {
     <PageShell>
       <PageHero
         eyebrow="Industries"
-        title={<>We speak your <span className="text-gradient-brand">industry</span></>}
+        title={
+          <>
+            We speak your <span className="text-gradient-brand">industry</span>
+          </>
+        }
         subtitle="Deep vertical expertise across 12+ industries — from local businesses to global brands."
         breadcrumb="Home / Industries"
       />

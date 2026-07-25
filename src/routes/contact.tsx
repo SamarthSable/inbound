@@ -7,10 +7,18 @@ import { Phone, Mail, MapPin, Clock, Send, CheckCircle2 } from "lucide-react";
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: "Contact Brandly — Book a Free Strategy Call" },
-      { name: "description", content: "Get in touch with Brandly. Book your free 30-minute strategy call today." },
-      { property: "og:title", content: "Contact Brandly" },
-      { property: "og:description", content: "Let's grow together. Book a free strategy call." },
+      { title: "Contact Inbound Tech | Let's Build Something Great" },
+      {
+        name: "description",
+        content:
+          "Get in touch with Inbound Tech. Whether you need a website, digital marketing, branding, or AI automation, we're here to help your business grow.",
+      },
+      { property: "og:title", content: "Contact Inbound Tech" },
+      {
+        property: "og:description",
+        content:
+          "Have a project in mind? Contact Inbound Tech for a free consultation and discover how we can help your business grow.",
+      },
       { property: "og:url", content: "/contact" },
     ],
     links: [{ rel: "canonical", href: "/contact" }],
@@ -25,16 +33,20 @@ function ContactPage() {
     <PageShell>
       <PageHero
         eyebrow="Contact"
-        title={<>Let's grow <span className="text-gradient-brand">together</span></>}
+        title={
+          <>
+            Let's grow <span className="text-gradient-brand">together</span>
+          </>
+        }
         subtitle="Have a project in mind? We'd love to hear about it."
         breadcrumb="Home / Contact"
       />
       <Section className="grid lg:grid-cols-3 gap-8">
         <div className="lg:col-span-1 space-y-4">
           {[
-            { icon: Phone, label: "Phone", value: "+91 98765-43210" },
-            { icon: Mail, label: "Email", value: "hello@brandly.co" },
-            { icon: MapPin, label: "Location", value: "Mumbai, Maharashtra, India" },
+            { icon: Phone, label: "Phone", value: "+91 7875XXXXX" },
+            { icon: Mail, label: "Email", value: "inboundtech.in" },
+            { icon: MapPin, label: "Location", value: "Pune, Maharashtra, India" },
             { icon: Clock, label: "Business Hours", value: "Mon–Sat, 9am – 7pm IST" },
           ].map((c, i) => (
             <motion.div
@@ -49,7 +61,9 @@ function ContactPage() {
                 <c.icon className="h-5 w-5 text-white" />
               </div>
               <div>
-                <div className="text-xs uppercase tracking-wider text-muted-foreground">{c.label}</div>
+                <div className="text-xs uppercase tracking-wider text-muted-foreground">
+                  {c.label}
+                </div>
                 <div className="text-sm font-medium mt-0.5">{c.value}</div>
               </div>
             </motion.div>
@@ -60,7 +74,10 @@ function ContactPage() {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          onSubmit={(e) => { e.preventDefault(); setSent(true); }}
+          onSubmit={(e) => {
+            e.preventDefault();
+            setSent(true);
+          }}
           className="lg:col-span-2 rounded-3xl glass p-8"
         >
           {sent ? (
@@ -70,7 +87,10 @@ function ContactPage() {
               </motion.div>
               <h3 className="text-2xl font-bold text-gradient">Thanks — we'll be in touch</h3>
               <p className="mt-2 text-muted-foreground">Our team will reach out within 24 hours.</p>
-              <Link to="/" className="mt-6 rounded-full bg-gradient-brand px-6 py-3 text-sm font-medium text-white shadow-glow">
+              <Link
+                to="/"
+                className="mt-6 rounded-full bg-gradient-brand px-6 py-3 text-sm font-medium text-white shadow-glow"
+              >
                 Back to home
               </Link>
             </div>
@@ -80,12 +100,20 @@ function ContactPage() {
                 <Field label="Your Name" name="name" placeholder="Jane Doe" />
                 <Field label="Business Name" name="business" placeholder="Acme Co." />
                 <Field label="Phone" name="phone" type="tel" placeholder="+91…" />
-                <Field label="Email" name="email" type="email" placeholder="you@company.com" required />
+                <Field
+                  label="Email"
+                  name="email"
+                  type="email"
+                  placeholder="you@company.com"
+                  required
+                />
                 <Field label="Service Needed" name="service" placeholder="e.g. SEO, Ads, Web" />
                 <Field label="Budget" name="budget" placeholder="$1k–5k / mo" />
               </div>
               <div className="mt-4">
-                <label className="text-xs uppercase tracking-wider text-muted-foreground">Message</label>
+                <label className="text-xs uppercase tracking-wider text-muted-foreground">
+                  Message
+                </label>
                 <textarea
                   name="message"
                   rows={5}
@@ -108,10 +136,24 @@ function ContactPage() {
   );
 }
 
-function Field({ label, name, type = "text", placeholder, required = false }: { label: string; name: string; type?: string; placeholder?: string; required?: boolean }) {
+function Field({
+  label,
+  name,
+  type = "text",
+  placeholder,
+  required = false,
+}: {
+  label: string;
+  name: string;
+  type?: string;
+  placeholder?: string;
+  required?: boolean;
+}) {
   return (
     <div>
-      <label htmlFor={name} className="text-xs uppercase tracking-wider text-muted-foreground">{label}</label>
+      <label htmlFor={name} className="text-xs uppercase tracking-wider text-muted-foreground">
+        {label}
+      </label>
       <input
         id={name}
         name={name}

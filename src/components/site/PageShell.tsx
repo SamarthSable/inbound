@@ -37,28 +37,16 @@ export function PageHero({
           {title}
         </h1>
         {subtitle && (
-          <p className="mt-6 mx-auto max-w-2xl text-lg text-muted-foreground">
-            {subtitle}
-          </p>
+          <p className="mt-6 mx-auto max-w-2xl text-lg text-muted-foreground">{subtitle}</p>
         )}
-        {breadcrumb && (
-          <p className="mt-6 text-sm text-muted-foreground">{breadcrumb}</p>
-        )}
+        {breadcrumb && <p className="mt-6 text-sm text-muted-foreground">{breadcrumb}</p>}
       </div>
     </section>
   );
 }
 
-export function Section({
-  children,
-  className = "",
-}: {
-  children: ReactNode;
-  className?: string;
-}) {
+export function Section({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
-    <section className={`relative mx-auto max-w-7xl px-5 py-20 ${className}`}>
-      {children}
-    </section>
+    <section className={`relative mx-auto max-w-7xl px-5 py-20 ${className}`}>{children}</section>
   );
 }

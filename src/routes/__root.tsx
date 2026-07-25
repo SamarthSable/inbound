@@ -78,7 +78,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Brandly — Digital Marketing Agency" },
-      { name: "description", content: "Full-service digital marketing agency: SEO, paid ads, branding, web development, and AI automation." },
+      {
+        name: "description",
+        content:
+          "Full-service digital marketing agency: SEO, paid ads, branding, web development, and AI automation.",
+      },
       { name: "author", content: "Brandly" },
       { name: "theme-color", content: "#1a0b2e" },
       { property: "og:title", content: "Brandly — Digital Marketing Agency" },
@@ -92,7 +96,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap",
+      },
     ],
   }),
   shellComponent: RootShell,

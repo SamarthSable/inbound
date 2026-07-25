@@ -2,15 +2,15 @@ import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, Sparkles } from "lucide-react";
-
+import logo from "@/assets/logo.png";
 const links = [
   { to: "/", label: "Home" },
   { to: "/about", label: "About" },
   { to: "/services", label: "Services" },
   { to: "/portfolio", label: "Portfolio" },
   { to: "/industries", label: "Industries" },
-  { to: "/pricing", label: "Pricing" },
-  { to: "/blog", label: "Blog" },
+  // { to: "/pricing", label: "Pricing" },
+  // { to: "/blog", label: "Blog" },
   { to: "/contact", label: "Contact" },
 ] as const;
 
@@ -35,14 +35,17 @@ export function Navbar() {
       }`}
     >
       <nav className="mx-auto max-w-7xl px-5 flex items-center justify-between">
-        <Link to="/" className="flex items-center gap-2 group">
-          <span className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-brand shadow-glow">
-            <Sparkles className="h-5 w-5 text-white" />
-          </span>
-          <span className="font-display font-bold text-xl tracking-tight">
-            Brandly<span className="text-gradient-brand">.</span>
-          </span>
-        </Link>
+        <Link to="/" className="flex items-center gap-3 group">
+        <img
+          src={logo}
+          alt="Inbound Tech"
+          className="h-16 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+        />
+
+        <span className="font-display font-bold text-2xl tracking-tight">
+          Inbound<span className="text-gradient-brand">Tech</span>
+        </span>
+      </Link>
 
         <ul className="hidden lg:flex items-center gap-1">
           {links.map((l) => (

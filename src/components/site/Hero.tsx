@@ -3,8 +3,18 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight, Play } from "lucide-react";
 import heroPerson from "@/assets/hero-person.png";
 import {
-  BarChart3, Search, Rocket, Target, Mail, Bot,
-  Camera, Video, Palette, Globe, MessageCircle, TrendingUp,
+  BarChart3,
+  Search,
+  Rocket,
+  Target,
+  Mail,
+  Bot,
+  Camera,
+  Video,
+  Palette,
+  Globe,
+  MessageCircle,
+  TrendingUp,
 } from "lucide-react";
 
 const floatingIcons = [
@@ -59,8 +69,8 @@ export function Hero() {
             transition={{ duration: 0.8, delay: 0.25 }}
             className="mt-6 max-w-xl text-lg text-muted-foreground"
           >
-            We help ambitious businesses scale through powerful digital marketing,
-            creative branding, high-converting websites, and AI-powered automation.
+            We help ambitious businesses scale through powerful digital marketing, creative
+            branding, high-converting websites, and AI-powered automation.
           </motion.p>
 
           <motion.div

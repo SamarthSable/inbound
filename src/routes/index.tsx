@@ -6,14 +6,38 @@ import { Home } from "@/components/site/HomeSections";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Brandly — Digital Marketing Agency for Ambitious Brands" },
-      { name: "description", content: "Brandly is a full-service digital marketing agency helping businesses grow through SEO, paid ads, branding, web development, and AI automation." },
-      { property: "og:title", content: "Brandly — Digital Marketing Agency for Ambitious Brands" },
-      { property: "og:description", content: "Grow faster, market smarter, build stronger with Brandly." },
-      { property: "og:url", content: "/" },
+      {
+        title:
+          "Inbound Tech | Digital Marketing, Web Development & AI Solutions",
+      },
+      {
+        name: "description",
+        content:
+          "Inbound Tech helps startups and growing businesses increase leads, boost online visibility, and scale through SEO, Google Ads, Meta Ads, web development, branding, AI automation, and digital marketing.",
+      },
+      {
+        property: "og:title",
+        content:
+          "Inbound Tech | Digital Marketing, Web Development & AI Solutions",
+      },
+      {
+        property: "og:description",
+        content:
+          "Grow your business with performance-driven digital marketing, modern websites, branding, and AI-powered solutions from Inbound Tech.",
+      },
+      {
+        property: "og:url",
+        content: "/",
+      },
     ],
-    links: [{ rel: "canonical", href: "/" }],
+    links: [
+      {
+        rel: "canonical",
+        href: "/",
+      },
+    ],
   }),
+
   component: IndexPage,
 });
 

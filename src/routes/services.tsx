@@ -2,56 +2,151 @@ import { createFileRoute } from "@tanstack/react-router";
 import { PageShell, PageHero, Section } from "@/components/site/PageShell";
 import { ServiceCard, CTA } from "@/components/site/Shared";
 import {
-  Search, Target, Facebook, Globe, Palette, Camera, Video, FileText,
-  Bot, MessageCircle, Mail, TrendingUp, ShoppingBag, LayoutTemplate,
+  Search,
+  Target,
+  Facebook,
+  Globe,
+  Palette,
+  Camera,
+  Video,
+  FileText,
+  Bot,
+  MessageCircle,
+  Mail,
+  TrendingUp,
+  ShoppingBag,
+  LayoutTemplate,
 } from "lucide-react";
 
 export const Route = createFileRoute("/services")({
-  head: () => ({
-    meta: [
-      { title: "Services — SEO, Ads, Web, Branding & AI | Brandly" },
-      { name: "description", content: "End-to-end digital services: SEO, Google Ads, Meta Ads, web development, branding, video, AI automation and more." },
-      { property: "og:title", content: "Brandly Services" },
-      { property: "og:description", content: "End-to-end digital solutions to grow your business." },
-      { property: "og:url", content: "/services" },
-    ],
-    links: [{ rel: "canonical", href: "/services" }],
-  }),
+head: () => ({
+  meta: [
+    {
+      title:
+        "Digital Marketing & Web Development Services | Inbound Tech",
+    },
+    {
+      name: "description",
+      content:
+        "Explore Inbound Tech's digital marketing services including SEO, Google Ads, Meta Ads, web development, branding, AI automation, content marketing, and more to help your business grow online.",
+    },
+    {
+      property: "og:title",
+      content:
+        "Digital Marketing & Web Development Services | Inbound Tech",
+    },
+    {
+      property: "og:description",
+      content:
+        "Performance-driven digital marketing, website development, branding, AI automation, and business growth solutions.",
+    },
+    {
+      property: "og:url",
+      content: "/services",
+    },
+  ],
+  links: [{ rel: "canonical", href: "/services" }],
+}),
   component: ServicesPage,
 });
 
 const services = [
-  { icon: Search, title: "Search Engine Optimization", desc: "Long-term, compounding organic growth built on technical excellence and killer content." },
-  { icon: Target, title: "Google Ads (PPC)", desc: "High-intent traffic that converts. We manage $2M+ in ad spend monthly with 5.2x average ROAS." },
-  { icon: Facebook, title: "Meta Ads", desc: "Facebook & Instagram advertising that scales without burning your budget." },
-  { icon: TrendingUp, title: "Digital Marketing Strategy", desc: "Full-funnel roadmaps aligned to your revenue goals — not vanity metrics." },
-  { icon: Globe, title: "Website Development", desc: "Custom, high-performance websites built to convert. Next-gen tech, timeless design." },
-  { icon: LayoutTemplate, title: "Landing Pages", desc: "Purpose-built landing pages that turn ad clicks into customers." },
-  { icon: ShoppingBag, title: "Ecommerce Development", desc: "Shopify, WooCommerce, and headless stores designed to sell." },
-  { icon: Palette, title: "Branding & Identity", desc: "Strategic brand systems that stand out and stick." },
-  { icon: Camera, title: "Photography", desc: "Product, lifestyle, and campaign photography that elevates your brand." },
-  { icon: Video, title: "Videography", desc: "Cinematic brand films, ads, and social content that stops the scroll." },
-  { icon: FileText, title: "Content Marketing", desc: "SEO-driven content strategy: blogs, guides, and thought leadership." },
-  { icon: Bot, title: "AI Automation", desc: "Custom AI agents and workflows that save 20+ hours per week." },
-  { icon: MessageCircle, title: "WhatsApp Marketing", desc: "Automated flows that turn conversations into revenue." },
-  { icon: Mail, title: "Email Marketing", desc: "Lifecycle campaigns and nurture sequences that drive real ROI." },
+  {
+    icon: Search,
+    title: "Search Engine Optimization",
+    desc: "Improve your Google rankings with technical SEO, keyword research, on-page optimization, and content strategies that drive long-term organic growth.",
+  },
+  {
+    icon: Target,
+    title: "Google Ads",
+    desc: "Launch high-performing Google Ads campaigns focused on generating quality leads, increasing conversions, and maximizing your advertising budget.",
+  },
+  {
+    icon: Facebook,
+    title: "Meta Ads",
+    desc: "Reach your ideal customers on Facebook and Instagram through targeted campaigns designed to increase engagement, leads, and sales.",
+  },
+  {
+    icon: TrendingUp,
+    title: "Digital Marketing",
+    desc: "Comprehensive digital marketing strategies combining SEO, paid advertising, social media, and analytics to grow your business online.",
+  },
+  {
+    icon: Globe,
+    title: "Website Development",
+    desc: "Build modern, responsive, and SEO-friendly websites that provide an exceptional user experience and convert visitors into customers.",
+  },
+  {
+    icon: LayoutTemplate,
+    title: "Landing Pages",
+    desc: "High-converting landing pages optimized for lead generation, advertising campaigns, and product launches.",
+  },
+  {
+    icon: ShoppingBag,
+    title: "E-Commerce Development",
+    desc: "Create scalable online stores with secure payments, intuitive navigation, and seamless shopping experiences.",
+  },
+  {
+    icon: Palette,
+    title: "Branding & Identity",
+    desc: "Develop a memorable brand identity through professional logos, visual systems, brand guidelines, and creative design.",
+  },
+  {
+    icon: Camera,
+    title: "Photography",
+    desc: "Professional product, corporate, and promotional photography that strengthens your brand image.",
+  },
+  {
+    icon: Video,
+    title: "Videography",
+    desc: "Engaging promotional videos, product showcases, social media reels, and corporate videos tailored for modern audiences.",
+  },
+  {
+    icon: FileText,
+    title: "Content Marketing",
+    desc: "Create SEO-focused blogs, website content, marketing copy, and valuable resources that build trust and attract customers.",
+  },
+  {
+    icon: Bot,
+    title: "AI Automation",
+    desc: "Automate repetitive business processes, improve efficiency, and enhance customer experiences using AI-powered solutions.",
+  },
+  {
+    icon: MessageCircle,
+    title: "WhatsApp Marketing",
+    desc: "Connect with customers instantly through personalized WhatsApp campaigns, broadcasts, and automated messaging.",
+  },
+  {
+    icon: Mail,
+    title: "Email Marketing",
+    desc: "Design personalized email campaigns and automation workflows that nurture leads and improve customer retention.",
+  },
 ];
-
 function ServicesPage() {
   return (
     <PageShell>
       <PageHero
         eyebrow="Our services"
-        title={<>Everything you need to <span className="text-gradient-brand">grow</span></>}
+        title={
+          <>
+            Everything you need to <span className="text-gradient-brand">grow</span>
+          </>
+        }
         subtitle="End-to-end digital marketing solutions built to scale your business online."
         breadcrumb="Home / Services"
       />
       <Section>
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {services.map((s, i) => <ServiceCard key={s.title} {...s} index={i} />)}
+          {services.map((s, i) => (
+            <ServiceCard key={s.title} {...s} index={i} />
+          ))}
         </div>
       </Section>
-      <CTA title="Need a custom solution?" subtitle="Let's discuss how we can help your business grow." buttonLabel="Discover Your Project" />
+      <CTA
+        title="Need a custom solution?"
+        subtitle="Let's discuss how we can help your business grow."
+        buttonLabel="Discover Your Project"
+      />
     </PageShell>
   );
 }
