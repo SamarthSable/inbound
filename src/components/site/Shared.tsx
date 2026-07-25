@@ -62,9 +62,9 @@ export function ServiceCard({
         </div>
         <h3 className="text-xl font-semibold mb-2">{title}</h3>
         <p className="text-sm text-muted-foreground">{desc}</p>
-        <div className="mt-5 inline-flex items-center gap-1 text-sm text-brand-orange opacity-0 group-hover:opacity-100 transition-opacity">
+        {/* <div className="mt-5 inline-flex items-center gap-1 text-sm text-brand-orange opacity-0 group-hover:opacity-100 transition-opacity">
           Learn more <ArrowUpRight className="h-4 w-4" />
-        </div>
+        </div> */}
       </div>
     </motion.div>
   );

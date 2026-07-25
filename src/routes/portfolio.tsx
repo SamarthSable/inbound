@@ -331,7 +331,7 @@ function PortfolioPage() {
                   </div>
 
                   {/* Button */}
-
+{/* 
                   <button
                     className={`mt-8 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r ${service.color} px-5 py-3 font-medium text-white transition-all duration-300 group-hover:gap-4`}
                   >
@@ -342,7 +342,7 @@ function PortfolioPage() {
                       className="transition-transform group-hover:translate-x-1"
                     />
 
-                  </button>
+                  </button> */}
 
                 </div>
 
