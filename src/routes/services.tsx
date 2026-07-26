@@ -51,31 +51,33 @@ head: () => ({
 });
 
 const services = [
+    {
+    icon: Globe,
+    title: "Website Development",
+    desc: "Build modern, responsive, and SEO-friendly websites that provide an exceptional user experience and convert visitors into customers.",
+  },
   {
     icon: Search,
     title: "Search Engine Optimization",
     desc: "Improve your Google rankings with technical SEO, keyword research, on-page optimization, and content strategies that drive long-term organic growth.",
+  },
+   {
+    icon: Facebook,
+    title: "Meta Ads",
+    desc: "Reach your ideal customers on Facebook and Instagram through targeted campaigns designed to increase engagement, leads, and sales.",
   },
   {
     icon: Target,
     title: "Google Ads",
     desc: "Launch high-performing Google Ads campaigns focused on generating quality leads, increasing conversions, and maximizing your advertising budget.",
   },
-  {
-    icon: Facebook,
-    title: "Meta Ads",
-    desc: "Reach your ideal customers on Facebook and Instagram through targeted campaigns designed to increase engagement, leads, and sales.",
-  },
+ 
   {
     icon: TrendingUp,
     title: "Digital Marketing",
     desc: "Comprehensive digital marketing strategies combining SEO, paid advertising, social media, and analytics to grow your business online.",
   },
-  {
-    icon: Globe,
-    title: "Website Development",
-    desc: "Build modern, responsive, and SEO-friendly websites that provide an exceptional user experience and convert visitors into customers.",
-  },
+
   {
     icon: LayoutTemplate,
     title: "Landing Pages",

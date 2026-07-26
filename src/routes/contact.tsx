@@ -27,21 +27,21 @@ export const Route = createFileRoute("/contact")({
 });
 
 function ContactPage() {
-  const GOOGLE_SCRIPT_URL =
-     import.meta.env.VITE_GOOGLE_SCRIPT_URL;
+    const GOOGLE_SCRIPT_URL =
+      import.meta.env.VITE_GOOGLE_SCRIPT_URL;
 
-const [sent, setSent] = useState(false);
-const [loading, setLoading] = useState(false);
-const [error, setError] = useState("");
+  const [sent, setSent] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
-const [form, setForm] = useState({
-  name: "",
-  business: "",
-  phone: "",
-  email: "",
-  service: "",
-  message: "",
-});
+  const [form, setForm] = useState({
+    name: "",
+    business: "",
+    phone: "",
+    email: "",
+    service: "",
+    message: "",
+  });
 
 const handleInputChange = (
   e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -121,7 +121,12 @@ const handleSubmit = async (
           {[
             { icon: Phone, label: "Phone", value: "+91 82378 44959" },
             { icon: Mail, label: "Email", value: "contact@inboundtech.in" },
-            { icon: MapPin, label: "Location", value: "Pune, Maharashtra, India" },
+            {
+              icon: MapPin,
+              label: "Location",
+              value: `Pune, Maharashtra, India
+            Chhatrapati Sambhajinagar, Maharashtra, India`,
+            },
             { icon: Clock, label: "Support", value: "24/7 Available" },
           ].map((c, i) => (
             <motion.div
@@ -139,7 +144,7 @@ const handleSubmit = async (
                 <div className="text-xs uppercase tracking-wider text-muted-foreground">
                   {c.label}
                 </div>
-                <div className="text-sm font-medium mt-0.5">{c.value}</div>
+                <div className="text-sm font-medium mt-0.5 whitespace-pre-line">{c.value}</div>
               </div>
             </motion.div>
           ))}
