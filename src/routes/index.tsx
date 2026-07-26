@@ -15,6 +15,8 @@ export const Route = createFileRoute("/")({
         content:
           "Inbound Tech helps startups and growing businesses increase leads, boost online visibility, and scale through SEO, Google Ads, Meta Ads, web development, branding, AI automation, and digital marketing.",
       },
+
+      // Open Graph
       {
         property: "og:title",
         content:
@@ -27,13 +29,34 @@ export const Route = createFileRoute("/")({
       },
       {
         property: "og:url",
-        content: "/",
+        content: "https://inboundtech.in",
+      },
+      {
+        property: "og:image",
+        content: "https://inboundtech.in/og-image.png",
+      },
+
+      // Twitter
+      {
+        name: "twitter:title",
+        content:
+          "Inbound Tech | Digital Marketing, Web Development & AI Solutions",
+      },
+      {
+        name: "twitter:description",
+        content:
+          "Grow your business with SEO, Google Ads, Website Development and AI Automation.",
+      },
+      {
+        name: "twitter:image",
+        content: "https://inboundtech.in/og-image.png",
       },
     ],
+
     links: [
       {
         rel: "canonical",
-        href: "/",
+        href: "https://inboundtech.in",
       },
     ],
   }),

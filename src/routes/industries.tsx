@@ -20,20 +20,64 @@ import {
 export const Route = createFileRoute("/industries")({
   head: () => ({
     meta: [
-      { title: "Industries We Serve | Brandly" },
+      {
+        title: "Industries We Serve | Inbound Tech",
+      },
       {
         name: "description",
         content:
-          "Restaurants, hospitality, healthcare, real estate, ecommerce, education, and more — Brandly serves 12+ industries.",
+          "Inbound Tech provides digital marketing, SEO, Google Ads, Meta Ads, Website Development, Branding, and AI Automation solutions for restaurants, healthcare, education, real estate, ecommerce, manufacturing, fitness, and more.",
       },
-      { property: "og:title", content: "Industries — Brandly" },
+
+      // Open Graph
+      {
+        property: "og:title",
+        content: "Industries We Serve | Inbound Tech",
+      },
       {
         property: "og:description",
-        content: "12+ industries served with tailored digital strategies.",
+        content:
+          "Helping businesses across multiple industries grow with tailored digital marketing and technology solutions.",
       },
-      { property: "og:url", content: "/industries" },
+      {
+        property: "og:type",
+        content: "website",
+      },
+      {
+        property: "og:url",
+        content: "https://inboundtech.in/industries",
+      },
+      {
+        property: "og:image",
+        content: "https://inboundtech.in/og-image.png",
+      },
+
+      // Twitter
+      {
+        name: "twitter:card",
+        content: "summary_large_image",
+      },
+      {
+        name: "twitter:title",
+        content: "Industries We Serve | Inbound Tech",
+      },
+      {
+        name: "twitter:description",
+        content:
+          "Discover how Inbound Tech helps businesses across different industries grow through digital marketing, web development, and AI automation.",
+      },
+      {
+        name: "twitter:image",
+        content: "https://inboundtech.in/og-image.png",
+      },
     ],
-    links: [{ rel: "canonical", href: "/industries" }],
+
+    links: [
+      {
+        rel: "canonical",
+        href: "https://inboundtech.in/industries",
+      },
+    ],
   }),
   component: IndustriesPage,
 });

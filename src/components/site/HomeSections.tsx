@@ -145,7 +145,7 @@ const process = [
 //     name: "Priya Sharma",
 //     role: "Founder, Lumen Skincare",
 //     quote:
-//       "Brandly transformed our brand and 4x'd our online sales in 6 months. Genuinely the best decision we've made.",
+//       "Inbound Tech transformed our brand and 4x'd our online sales in 6 months. Genuinely the best decision we've made.",
 //     rating: 5,
 //   },
 //   {
@@ -293,7 +293,7 @@ export function Home() {
       {/* Why choose */}
       <section className="relative mx-auto max-w-7xl px-5 py-24">
         <SectionHeader
-          eyebrow="Why Brandly"
+          eyebrow="Why Inbound Tech"
           title={
             <>
               Built different, <span className="text-gradient-brand">by design</span>

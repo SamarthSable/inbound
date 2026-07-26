@@ -8,17 +8,64 @@ import { Check } from "lucide-react";
 export const Route = createFileRoute("/pricing")({
   head: () => ({
     meta: [
-      { title: "Pricing — Flexible Plans for Every Stage | Brandly" },
+      {
+        title: "Pricing | Inbound Tech",
+      },
       {
         name: "description",
         content:
-          "Transparent monthly pricing. Starter, Growth, Premium and Enterprise plans built for businesses of every size.",
+          "Explore flexible pricing plans for digital marketing, SEO, Google Ads, Meta Ads, Website Development, Branding, and AI Automation services from Inbound Tech.",
       },
-      { property: "og:title", content: "Brandly Pricing" },
-      { property: "og:description", content: "Flexible plans for businesses of all sizes." },
-      { property: "og:url", content: "/pricing" },
+
+      // Open Graph
+      {
+        property: "og:title",
+        content: "Pricing | Inbound Tech",
+      },
+      {
+        property: "og:description",
+        content:
+          "Flexible pricing plans tailored for startups, small businesses, and growing enterprises.",
+      },
+      {
+        property: "og:type",
+        content: "website",
+      },
+      {
+        property: "og:url",
+        content: "https://inboundtech.in/pricing",
+      },
+      {
+        property: "og:image",
+        content: "https://inboundtech.in/og-image.png",
+      },
+
+      // Twitter
+      {
+        name: "twitter:card",
+        content: "summary_large_image",
+      },
+      {
+        name: "twitter:title",
+        content: "Pricing | Inbound Tech",
+      },
+      {
+        name: "twitter:description",
+        content:
+          "Explore affordable pricing plans for digital marketing, web development, branding, and AI solutions.",
+      },
+      {
+        name: "twitter:image",
+        content: "https://inboundtech.in/og-image.png",
+      },
     ],
-    links: [{ rel: "canonical", href: "/pricing" }],
+
+    links: [
+      {
+        rel: "canonical",
+        href: "https://inboundtech.in/pricing",
+      },
+    ],
   }),
   component: PricingPage,
 });
