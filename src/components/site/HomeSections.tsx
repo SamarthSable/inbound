@@ -26,31 +26,34 @@ import {
 import { useState } from "react";
 
 const services = [
+    {
+    icon: Globe,
+    title: "Web Development",
+    desc: "Modern, responsive websites built to convert visitors into customers."
+  },
   {
     icon: Search,
     title: "SEO",
     desc: "Boost rankings, drive organic traffic, and generate qualified leads."
   },
+    {
+    icon: TrendingUp,
+    title: "Digital Marketing",
+    desc: "End-to-end marketing strategies designed to accelerate business growth."
+  },
+    {
+    icon: Facebook,
+    title: "Meta Ads",
+    desc: "Reach the right audience with high-performing Facebook and Instagram ads."
+  },
+
   {
     icon: Target,
     title: "Google Ads",
     desc: "High-converting campaigns that maximize ROI and scale your business."
   },
-  {
-    icon: Facebook,
-    title: "Meta Ads",
-    desc: "Reach the right audience with high-performing Facebook and Instagram ads."
-  },
-  {
-    icon: TrendingUp,
-    title: "Digital Marketing",
-    desc: "End-to-end marketing strategies designed to accelerate business growth."
-  },
-  {
-    icon: Globe,
-    title: "Web Development",
-    desc: "Modern, responsive websites built to convert visitors into customers."
-  },
+
+
   {
     icon: Palette,
     title: "Branding",

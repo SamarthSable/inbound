@@ -164,7 +164,7 @@ function PrivacyPage() {
           </p>
 
           <p className="mt-3">
-            <strong>Email:</strong> hello@inboundtech.in
+            <strong>Email:</strong> contact@inboundtech.in
             <br />
             <strong>Website:</strong> www.inboundtech.in
           </p>
