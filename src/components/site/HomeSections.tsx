@@ -41,6 +41,11 @@ const services = [
     title: "Digital Marketing",
     desc: "End-to-end marketing strategies designed to accelerate business growth."
   },
+  {
+  icon: BarChart3,
+  title: "Performance Marketing",
+  desc: "ROI-focused advertising campaigns that generate qualified leads, sales, and measurable business growth across Google, Meta, and other digital platforms."
+},
     {
     icon: Facebook,
     title: "Meta Ads",

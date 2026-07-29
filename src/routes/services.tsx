@@ -13,6 +13,7 @@ import {
   Bot,
   MessageCircle,
   Mail,
+  BarChart3,
   TrendingUp,
   ShoppingBag,
   LayoutTemplate,
@@ -77,7 +78,11 @@ const services = [
     title: "Digital Marketing",
     desc: "Comprehensive digital marketing strategies combining SEO, paid advertising, social media, and analytics to grow your business online.",
   },
-
+{
+  icon: BarChart3,
+  title: "Performance Marketing",
+  desc: "ROI-driven marketing campaigns focused on generating qualified leads, increasing conversions, and maximizing return on ad spend through data-driven optimization.",
+},
   {
     icon: LayoutTemplate,
     title: "Landing Pages",
